@@ -145,7 +145,7 @@ class ConfiguredSheet implements ConfiguredSheetInterface {
      * @param TranslatorInterface|null $translator
      *            Translator to support translation of bindings
      */
-	public function __construct(protected ConfiguredExcel $excel, protected Worksheet $sheet, TranslatorInterface $translator = null) {
+	public function __construct(protected ConfiguredExcel $excel, protected Worksheet $sheet, ?TranslatorInterface $translator = null) {
 		$this->bindings = new ArrayCollection();
 		$this->accessor = PropertyAccess::createPropertyAccessorBuilder()->disableExceptionOnInvalidIndex()->getPropertyAccessor();
 		$this->translator = $translator;

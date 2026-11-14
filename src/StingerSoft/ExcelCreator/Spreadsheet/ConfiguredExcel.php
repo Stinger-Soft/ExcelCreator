@@ -48,7 +48,7 @@ class ConfiguredExcel implements ConfiguredExcelInterface {
 	 * Default constructor
 	 * @param TranslatorInterface|null $translator
 	 */
-	public function __construct(TranslatorInterface $translator = null) {
+	public function __construct(?TranslatorInterface $translator = null) {
 		$this->phpExcel = new Spreadsheet();
 		$this->sheets = new ArrayCollection();
 		$this->translator = $translator;
