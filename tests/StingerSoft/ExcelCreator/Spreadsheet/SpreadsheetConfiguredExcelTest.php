@@ -11,14 +11,14 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace StingerSoft\ExcelCreator\Spout;
+namespace StingerSoft\ExcelCreator\Spreadsheet;
 
+use StingerSoft\ExcelCreator\ConfiguredExcelTestCase;
 use StingerSoft\ExcelCreator\ExcelFactory;
-use StingerSoft\ExcelCreator\IntegrationTestCase;
 
-class SpoutIntegrationTestCase extends IntegrationTestCase {
+class SpreadsheetConfiguredExcelTest extends ConfiguredExcelTestCase {
 
 	public function getImplementation(): string {
-		return ExcelFactory::TYPE_SPOUT;
+		return ExcelFactory::TYPE_PHP_SPREADSHEET;
 	}
 }

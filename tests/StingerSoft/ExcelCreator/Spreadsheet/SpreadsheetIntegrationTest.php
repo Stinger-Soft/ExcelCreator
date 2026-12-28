@@ -13,10 +13,10 @@ declare(strict_types=1);
 
 namespace StingerSoft\ExcelCreator\Spreadsheet;
 
-use StingerSoft\ExcelCreator\ConfiguredExcelTestCase;
 use StingerSoft\ExcelCreator\ExcelFactory;
+use StingerSoft\ExcelCreator\IntegrationTestCase;
 
-class SpreadsheetConfiguredExcelTestCase extends ConfiguredExcelTestCase {
+class SpreadsheetIntegrationTest extends IntegrationTestCase {
 
 	public function getImplementation(): string {
 		return ExcelFactory::TYPE_PHP_SPREADSHEET;

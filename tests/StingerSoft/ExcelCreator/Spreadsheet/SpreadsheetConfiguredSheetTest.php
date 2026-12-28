@@ -17,7 +17,7 @@ use StingerSoft\ExcelCreator\ColumnBinding;
 use StingerSoft\ExcelCreator\ConfiguredSheetTestCase;
 use StingerSoft\ExcelCreator\ExcelFactory;
 
-class SpreadsheetConfiguredSheetTestCase extends ConfiguredSheetTestCase {
+class SpreadsheetConfiguredSheetTest extends ConfiguredSheetTestCase {
 
 	public function getImplementation(): string {
 		return ExcelFactory::TYPE_PHP_SPREADSHEET;

@@ -14,7 +14,6 @@ declare(strict_types=1);
 namespace StingerSoft\ExcelCreator\CellModifier;
 
 use OpenSpout\Common\Entity\Cell as SpoutCell;
-use OpenSpout\Common\Entity\Style\Style;
 use PhpOffice\PhpSpreadsheet\Cell\Cell as SpreadsheetCell;
 use StingerSoft\ExcelCreator\ColumnBinding;
 
@@ -30,13 +29,9 @@ abstract class AbstractModifier {
 		 */
 		return static function (ColumnBinding $binding, $cell) use ($formatCode, $spoutFormatCode) {
 			if($cell instanceof SpoutCell) {
-				$style = $cell->getStyle();
-				if($style === null) {
-					$style = new Style();
-				} else {
-					$style = clone $style;
-					$style->setId(null);
-				}
+				// The style is shared with other cells and may already be registered in the
+				// workbook, which would ignore the format. Serializing drops the registration.
+				$style = unserialize(serialize($cell->getStyle()));
 				$style->setFormat($spoutFormatCode);
 				$cell->setStyle($style);
 				return;

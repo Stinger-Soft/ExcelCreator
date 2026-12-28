@@ -16,7 +16,7 @@ namespace StingerSoft\ExcelCreator\Spout;
 use StingerSoft\ExcelCreator\ConfiguredExcelTestCase;
 use StingerSoft\ExcelCreator\ExcelFactory;
 
-class SpoutConfiguredExcelTestCase extends ConfiguredExcelTestCase {
+class SpoutConfiguredExcelTest extends ConfiguredExcelTestCase {
 
 	public function getImplementation(): string {
 		return ExcelFactory::TYPE_SPOUT;

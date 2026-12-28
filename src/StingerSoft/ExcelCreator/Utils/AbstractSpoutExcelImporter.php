@@ -10,22 +10,26 @@ use OpenSpout\Reader\XLSX\Reader;
 abstract class AbstractSpoutExcelImporter {
 	abstract protected function getHeaderRow(): int;
 
+	/**
+	 * Index of the first column, starting with 0
+	 */
 	abstract protected function getFirstDataColumn(): int;
 
 	abstract protected function getFirstDataRow(): int;
 
 	abstract protected function getHeaders(): array;
 
-	protected function onRow(SheetInterface $sheet, int $row, array $headerMapping): void {
+	protected function onRow(SheetInterface $sheet, Row $row, array $headerMapping): void {
 		throw new \LogicException('You must override the onRow() method in the concrete service class to use the iterateSheetRows function.');
 	}
 
 	protected function iterateSheetRows(SheetInterface $sheet): void {
 		$headerMapping = $this->getHeaderMapping($sheet);
 		$this->checkMapping($headerMapping);
-		$highestRow = $this->getHighestDataRow($sheet);
-		foreach($sheet->getRowIterator() as $row) {
-			$this->onRow($sheet, $row, $headerMapping);
+		foreach($sheet->getRowIterator() as $rowNum => $row) {
+			if($rowNum >= $this->getFirstDataRow()) {
+				$this->onRow($sheet, $row, $headerMapping);
+			}
 		}
 	}
 
@@ -50,32 +54,35 @@ abstract class AbstractSpoutExcelImporter {
 		return $reader;
 	}
 
-	protected function findColumnByName(SheetInterface $sheet, string $value, int $headerRow = null): ?int {
+	protected function findColumnByName(SheetInterface $sheet, string $value, ?int $headerRow = null): ?int {
 		if($headerRow === null) {
 			$headerRow = $this->getHeaderRow();
 		}
 		$row = $this->getRowByNum($sheet, $headerRow);
+		if($row === null) {
+			return null;
+		}
 
-		$highestColumn = $row->getNumCells();
-		for($column = $this->getFirstDataColumn(); $column <= $highestColumn; $column++) {
-			$cell = $row->getCellAtIndex($column);
-			if($cell && $cell->getValue() === $value) {
+		$cellCount = $row->getNumCells();
+		for($column = $this->getFirstDataColumn(); $column < $cellCount; $column++) {
+			if($row->getCellAtIndex($column)?->getValue() === $value) {
 				return $column;
 			}
 		}
 		return null;
 	}
 
+	/**
+	 * @param int $row Number of the row, starting with 1
+	 */
 	protected function getRowByNum(SheetInterface $sheet, int $row): ?Row {
-		$sheet->getRowIterator()->rewind();
-		for($rowId = 0; $rowId <= $row; $rowId++) {
-			$sheet->getRowIterator()->next();
+		foreach($sheet->getRowIterator() as $rowNum => $result) {
+			if($rowNum === $row) {
+				return $result;
+			}
 		}
-		$result = $sheet->getRowIterator()->current();
-		$sheet->getRowIterator()->rewind();
-		return $result;
+		return null;
 	}
-
 
 	protected function getHeaderMapping(SheetInterface $sheet): array {
 		$result = array_combine($this->getHeaders(), $this->getHeaders());
@@ -92,8 +99,7 @@ abstract class AbstractSpoutExcelImporter {
 	}
 
 	protected function getStringValue(SheetInterface $sheet, int $column, Row $row): ?string {
-		$cell = $row->getCellAtIndex($column);
-		$resStr = $cell->getValue();
+		$resStr = $row->getCellAtIndex($column)?->getValue();
 		if($resStr === null || $resStr === '-' || (is_string($resStr) && trim($resStr) === '')) {
 			return null;
 		}
@@ -101,8 +107,7 @@ abstract class AbstractSpoutExcelImporter {
 	}
 
 	protected function getDateValue(SheetInterface $sheet, int $column, Row $row): ?\DateTimeInterface {
-		$cell = $row->getCellAtIndex($column);
-		$resStr = $cell->getValue();
+		$resStr = $row->getCellAtIndex($column)?->getValue();
 		if($resStr === null || $resStr === '-' || (is_string($resStr) && trim($resStr) === '')) {
 			return null;
 		}
@@ -110,8 +115,7 @@ abstract class AbstractSpoutExcelImporter {
 	}
 
 	protected function getNumericValue(SheetInterface $sheet, int $column, Row $row): ?float {
-		$cell = $row->getCellAtIndex($column);
-		$resStr = $cell->getValue();
+		$resStr = $row->getCellAtIndex($column)?->getValue();
 		if(is_numeric($resStr)) {
 			return (float)$resStr;
 		}
@@ -119,8 +123,7 @@ abstract class AbstractSpoutExcelImporter {
 	}
 
 	protected function getBoolValue(SheetInterface $sheet, int $column, Row $row): bool {
-		$cell = $row->getCellAtIndex($column);
-		$resStr = $cell->getValue();
+		$resStr = $row->getCellAtIndex($column)?->getValue();
 		if($resStr === null || $resStr === '-' || $resStr === '0' || $resStr === 0 ||  (is_string($resStr) && trim($resStr) === '')) {
 			return false;
 		}

@@ -58,7 +58,7 @@ abstract class AbstractExcelImporter {
 		return $reader->load($fileName);
 	}
 
-	protected function findColumnByName(Worksheet $sheet, string $value, int $headerRow = null): ?int {
+	protected function findColumnByName(Worksheet $sheet, string $value, ?int $headerRow = null): ?int {
 		if ($headerRow === null) {
 			$headerRow = $this->getHeaderRow();
 		}

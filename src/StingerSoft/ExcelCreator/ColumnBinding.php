@@ -144,7 +144,7 @@ class ColumnBinding {
 	 * @param string|null          $label
 	 * @param string|callable|null $binding
 	 */
-	public function __construct(string $label = null, $binding = null) {
+	public function __construct(?string $label = null, $binding = null) {
 		$this->label = $label;
 		$this->binding = $binding;
 	}

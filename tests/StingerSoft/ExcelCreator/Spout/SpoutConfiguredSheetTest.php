@@ -18,7 +18,7 @@ use StingerSoft\ExcelCreator\ColumnBinding;
 use StingerSoft\ExcelCreator\ConfiguredSheetTestCase;
 use StingerSoft\ExcelCreator\ExcelFactory;
 
-class SpoutConfiguredSheetTestCase extends ConfiguredSheetTestCase {
+class SpoutConfiguredSheetTest extends ConfiguredSheetTestCase {
 
 	public function getImplementation(): string {
 		return ExcelFactory::TYPE_SPOUT;
