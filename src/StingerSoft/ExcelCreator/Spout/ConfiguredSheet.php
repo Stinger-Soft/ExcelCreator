@@ -158,7 +158,7 @@ class ConfiguredSheet implements ConfiguredSheetInterface {
 	 * @param TranslatorInterface $translator
 	 *            Translator to support translation of bindings
 	 */
-	public function __construct(ConfiguredExcel $excel, Sheet $sheet, TranslatorInterface $translator = null) {
+	public function __construct(ConfiguredExcel $excel, Sheet $sheet, ?TranslatorInterface $translator = null) {
 		$this->bindings = new ArrayCollection();
 		$this->accessor = PropertyAccess::createPropertyAccessorBuilder()->disableExceptionOnInvalidIndex()->getPropertyAccessor();
 		$this->excel = $excel;
@@ -385,7 +385,7 @@ class ConfiguredSheet implements ConfiguredSheetInterface {
 	 * @throws SheetNotFoundException
 	 * @throws WriterNotOpenedException
 	 */
-	protected function addRow($data, Style $styling = null): void {
+	protected function addRow($data, ?Style $styling = null): void {
 		if($styling === null) {
 			$this->excel->addRow($this->sheet, $data);
 		} else {

@@ -29,22 +29,21 @@
 	},
 	"license" : "Apache-2.0",
 	"require" : {
-		"php": "^8.0",
-		"openspout/openspout": "^4.7",
-		"doctrine/collections" : "^1.6||^2",
-		"phpoffice/phpspreadsheet" : "^1.25",
+		"php" : "^8.3",
+		"doctrine/collections" : "^2.2||^3.0",
+		"openspout/openspout" : "^4.33.1",
+		"phpoffice/phpspreadsheet" : "^2.4.8||^5.10",
 		"stinger-soft/php-commons" : "^1.0",
-		"symfony/property-access" : "^3.0||^4.0||^5.0||^6.0",
-		"symfony/contracts" : "^1.0||^2.0||^3.0"
+		"symfony/property-access" : "^6.4||^7.4",
+		"symfony/translation-contracts" : "^3.0"
 	},
 	"require-dev" : {
-		"phpunit/phpunit" : "^7.3.5||^8.0||^9.0",
-		"php-coveralls/php-coveralls" : "^2.1.0"
+		"phpunit/phpunit" : "^11.5.50"
 	},
 	"extra" : {
 		"branch-alias" : {
-			"dev-master" : "3.0.x-dev",
-			"dev-develop" : "4.0.x-dev"
+			"dev-master" : "4.0.x-dev",
+			"dev-develop" : "4.1.x-dev"
 		}
 	}
 }

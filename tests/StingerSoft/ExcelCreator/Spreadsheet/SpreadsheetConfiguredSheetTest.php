@@ -14,10 +14,10 @@ declare(strict_types=1);
 namespace StingerSoft\ExcelCreator\Spreadsheet;
 
 use StingerSoft\ExcelCreator\ColumnBinding;
-use StingerSoft\ExcelCreator\ConfiguredSheetTest;
+use StingerSoft\ExcelCreator\ConfiguredSheetTestCase;
 use StingerSoft\ExcelCreator\ExcelFactory;
 
-class SpreadsheetConfiguredSheetTest extends ConfiguredSheetTest {
+class SpreadsheetConfiguredSheetTest extends ConfiguredSheetTestCase {
 
 	public function getImplementation(): string {
 		return ExcelFactory::TYPE_PHP_SPREADSHEET;

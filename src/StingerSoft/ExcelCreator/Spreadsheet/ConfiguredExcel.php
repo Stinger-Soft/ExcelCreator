@@ -33,22 +33,22 @@ class ConfiguredExcel implements ConfiguredExcelInterface {
 	/**
 	 * The sheets of this excel file
 	 *
-	 * @var ArrayCollection|ConfiguredSheetInterface[]
+	 * @var Collection<int, ConfiguredSheetInterface>
 	 */
-	protected $sheets;
+	protected Collection $sheets;
 
 	/**
 	 * The underlying excel file of PHPExcel
 	 *
 	 * @var Spreadsheet
 	 */
-	protected $phpExcel;
+	protected Spreadsheet $phpExcel;
 
 	/**
 	 * Default constructor
 	 * @param TranslatorInterface|null $translator
 	 */
-	public function __construct(TranslatorInterface $translator = null) {
+	public function __construct(?TranslatorInterface $translator = null) {
 		$this->phpExcel = new Spreadsheet();
 		$this->sheets = new ArrayCollection();
 		$this->translator = $translator;

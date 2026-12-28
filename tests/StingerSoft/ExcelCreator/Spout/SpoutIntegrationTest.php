@@ -14,9 +14,9 @@ declare(strict_types=1);
 namespace StingerSoft\ExcelCreator\Spout;
 
 use StingerSoft\ExcelCreator\ExcelFactory;
-use StingerSoft\ExcelCreator\IntegrationTest;
+use StingerSoft\ExcelCreator\IntegrationTestCase;
 
-class SpoutIntegrationTest extends IntegrationTest {
+class SpoutIntegrationTest extends IntegrationTestCase {
 
 	public function getImplementation(): string {
 		return ExcelFactory::TYPE_SPOUT;

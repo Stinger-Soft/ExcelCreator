@@ -14,9 +14,9 @@ declare(strict_types=1);
 namespace StingerSoft\ExcelCreator\Spreadsheet;
 
 use StingerSoft\ExcelCreator\ExcelFactory;
-use StingerSoft\ExcelCreator\IntegrationTest;
+use StingerSoft\ExcelCreator\IntegrationTestCase;
 
-class SpreadsheetIntegrationTest extends IntegrationTest {
+class SpreadsheetIntegrationTest extends IntegrationTestCase {
 
 	public function getImplementation(): string {
 		return ExcelFactory::TYPE_PHP_SPREADSHEET;

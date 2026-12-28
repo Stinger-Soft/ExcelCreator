@@ -15,10 +15,10 @@ namespace StingerSoft\ExcelCreator\Spout;
 
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use StingerSoft\ExcelCreator\ColumnBinding;
-use StingerSoft\ExcelCreator\ConfiguredSheetTest;
+use StingerSoft\ExcelCreator\ConfiguredSheetTestCase;
 use StingerSoft\ExcelCreator\ExcelFactory;
 
-class SpoutConfiguredSheetTest extends ConfiguredSheetTest {
+class SpoutConfiguredSheetTest extends ConfiguredSheetTestCase {
 
 	public function getImplementation(): string {
 		return ExcelFactory::TYPE_SPOUT;

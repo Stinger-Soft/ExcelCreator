@@ -60,7 +60,7 @@ class ConfiguredExcel implements ConfiguredExcelInterface {
 	 * @param TranslatorInterface|null $translator
 	 * @throws IOException
 	 */
-	public function __construct(TranslatorInterface $translator = null) {
+	public function __construct(?TranslatorInterface $translator = null) {
 		$this->tempFile = self::createTemporaryFile('xlsx');
 		$this->phpExcel = new XLSXWriter();
 		$this->phpExcel->openToFile($this->tempFile);
